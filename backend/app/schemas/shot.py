@@ -18,14 +18,25 @@ class ShotOrigin(str, Enum):
 
 
 class Scene(BaseModel):
+    model_config = {"from_attributes": True}
+
     id: str
+    project_id: str
     order_index: int
     heading: str
     location: str
     time_of_day: str
 
 
+class SceneCreate(BaseModel):
+    heading: str = ""
+    location: str = ""
+    time_of_day: str = ""
+
+
 class ShotBase(BaseModel):
+    model_config = {"from_attributes": True}
+
     title: str = ""
     description: str = ""
     scene_id: str
@@ -66,6 +77,7 @@ class ShotUpdate(BaseModel):
 
 class Shot(ShotBase):
     id: str
+    project_id: str
     shot_number: str
     order_index: int
     origin: ShotOrigin = ShotOrigin.manual
